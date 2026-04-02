@@ -1,0 +1,371 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 100%;
+    --popover: 0 0% 5%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 0 84% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 64%;
+    --accent: 0 84% 50%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 15%;
+    --input: 0 0% 10%;
+    --ring: 0 84% 50%;
+    --radius: 0.25rem;
+    
+    --arasaka-red: #DC2626;
+    --arasaka-red-dark: #7F1D1D;
+    --arasaka-red-glow: #FF0000;
+    --arasaka-black: #000000;
+    --arasaka-gray: #1A1A1A;
+    --arasaka-gray-light: #262626;
+    --arasaka-text-muted: #525252;
+    --arasaka-text-secondary: #A3A3A3;
+    --arasaka-gold: #FFD700;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-black text-white antialiased;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 0.05em;
+  }
+  
+  code, pre, .mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer components {
+  .arasaka-btn {
+    @apply relative px-6 py-3 bg-red-600 text-white text-sm font-medium uppercase tracking-widest;
+    @apply border border-red-600 transition-all duration-300;
+    font-family: 'Orbitron', sans-serif;
+  }
+  
+  .arasaka-btn:hover {
+    @apply bg-red-800;
+    box-shadow: 0 0 20px rgba(220, 38, 38, 0.5), 0 0 40px rgba(220, 38, 38, 0.3);
+  }
+  
+  .arasaka-btn-outline {
+    @apply relative px-6 py-3 bg-transparent text-white text-sm font-medium uppercase tracking-widest;
+    @apply border border-white transition-all duration-300;
+    font-family: 'Orbitron', sans-serif;
+  }
+  
+  .arasaka-btn-outline:hover {
+    @apply bg-white/10;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+  }
+  
+  .arasaka-card {
+    @apply bg-[#1A1A1A] border border-[#262626] rounded-lg p-6;
+    @apply transition-all duration-300;
+  }
+  
+  .arasaka-card:hover {
+    @apply border-red-600;
+    transform: translateY(-4px);
+    box-shadow: 0 10px 40px rgba(220, 38, 38, 0.2);
+  }
+  
+  .arasaka-input {
+    @apply bg-[#0D0D0D] border border-[#262626] rounded px-4 py-3 text-white;
+    @apply placeholder:text-[#525252] focus:outline-none;
+    @apply transition-all duration-300;
+  }
+  
+  .arasaka-input:focus {
+    @apply border-red-600;
+    box-shadow: 0 0 10px rgba(220, 38, 38, 0.3);
+  }
+  
+  .arasaka-glow-text {
+    text-shadow: 0 0 10px rgba(220, 38, 38, 0.8), 0 0 20px rgba(220, 38, 38, 0.5);
+  }
+  
+  .arasaka-corner {
+    position: relative;
+  }
+  
+  .arasaka-corner::before,
+  .arasaka-corner::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--arasaka-red);
+  }
+  
+  .arasaka-corner::before {
+    top: -2px;
+    left: -2px;
+    border-right: none;
+    border-bottom: none;
+  }
+  
+  .arasaka-corner::after {
+    bottom: -2px;
+    right: -2px;
+    border-left: none;
+    border-top: none;
+  }
+  
+  .scanlines {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.05;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.3) 2px,
+      rgba(0, 0, 0, 0.3) 4px
+    );
+  }
+  
+  .glitch-text {
+    position: relative;
+    display: inline-block;
+  }
+  
+  .glitch-text::before,
+  .glitch-text::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+  }
+  
+  .glitch-text:hover::before {
+    animation: glitch-1 0.3s infinite;
+    color: #DC2626;
+    left: 2px;
+    opacity: 0.8;
+  }
+  
+  .glitch-text:hover::after {
+    animation: glitch-2 0.3s infinite;
+    color: #00FFFF;
+    left: -2px;
+    opacity: 0.8;
+  }
+  
+  .progress-bar {
+    @apply h-2 bg-[#262626] rounded-full overflow-hidden;
+  }
+  
+  .progress-bar-fill {
+    @apply h-full bg-gradient-to-r from-red-600 to-red-500;
+    box-shadow: 0 0 10px rgba(220, 38, 38, 0.5);
+  }
+  
+  .tech-border {
+    position: relative;
+    border: 1px solid #262626;
+  }
+  
+  .tech-border::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #DC2626, transparent);
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(90deg, #DC2626, #FF0000);
+  }
+  
+  .bg-grid {
+    background-image: 
+      linear-gradient(rgba(220, 38, 38, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(220, 38, 38, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+}
+
+@keyframes glitch-1 {
+  0%, 100% { clip-path: inset(0 0 95% 0); }
+  20% { clip-path: inset(20% 0 60% 0); }
+  40% { clip-path: inset(40% 0 40% 0); }
+  60% { clip-path: inset(60% 0 20% 0); }
+  80% { clip-path: inset(80% 0 5% 0); }
+}
+
+@keyframes glitch-2 {
+  0%, 100% { clip-path: inset(95% 0 0 0); }
+  20% { clip-path: inset(60% 0 20% 0); }
+  40% { clip-path: inset(40% 0 40% 0); }
+  60% { clip-path: inset(20% 0 60% 0); }
+  80% { clip-path: inset(5% 0 80% 0); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(220, 38, 38, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(220, 38, 38, 0.8), 0 0 60px rgba(220, 38, 38, 0.4);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0D0D0D;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #262626;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #DC2626;
+}
+
+/* Selection styling */
+::selection {
+  background: rgba(220, 38, 38, 0.3);
+  color: white;
+}
+
+/* Mobile responsiveness improvements */
+@media (max-width: 640px) {
+  /* Ensure text doesn't overflow */
+  body {
+    overflow-x: hidden;
+    word-wrap: break-word;
+  }
+  
+  /* Full width buttons on mobile */
+  .arasaka-btn,
+  .arasaka-btn-outline {
+    width: 100%;
+    padding: 14px 24px;
+    font-size: 14px;
+  }
+  
+  /* Adjust card padding */
+  .arasaka-card {
+    padding: 16px;
+  }
+  
+  /* Ensure inputs are full width */
+  .arasaka-input {
+    width: 100%;
+    min-height: 48px;
+  }
+  
+  /* Hide scrollbar on mobile for cleaner look */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  
+  /* Ensure proper text wrapping */
+  .prose {
+    max-width: 100%;
+    overflow-wrap: break-word;
+  }
+  
+  /* Adjust headings for mobile */
+  h1, h2, h3, h4, h5, h6 {
+    word-wrap: break-word;
+    hyphens: auto;
+  }
+}
+
+/* Touch-friendly improvements */
+@media (hover: none) and (pointer: coarse) {
+  .arasaka-btn,
+  .arasaka-btn-outline,
+  button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  /* Increase tap targets */
+  a, button {
+    padding: 12px;
+  }
+}
+
+/* Line clamp utility */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
